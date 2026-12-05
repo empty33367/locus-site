@@ -32,7 +32,7 @@
   <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script src="init.js?v=20261204-1"></script>
-  <link rel="stylesheet" href="styles.css?v=20261204-1" />
+  <link rel="stylesheet" href="styles.css?v=20261205-2" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -166,7 +166,7 @@
           </div>
 
           <div class="hero__media reveal" data-hero="4">
-            <img src="hero-studio.jpg" width="1280" height="720" fetchpriority="high" decoding="async" alt="Ноутбук и смартфон для веб-сервисов, Telegram-ботов и программ Windows" />
+            <img src="hero-studio.jpg?v=20261205-1" width="1280" height="720" fetchpriority="high" decoding="async" alt="Ноутбук и смартфон для веб-сервисов, Telegram-ботов и программ Windows" />
           </div>
 
           <div class="hero__facts tabular reveal" data-hero="5" aria-label="Ключевые условия">
@@ -346,7 +346,7 @@
                   <span class="stage-bar__title" translate="no">locus-dev.ru</span>
                   <span class="stage-bar__meta">Веб-сайт</span>
                 </div>
-                <img class="project-stage__img" src="preview-locus.png" width="1280" height="660" loading="lazy" decoding="async" alt="" />
+                <img class="project-stage__img" src="preview-locus.png?v=20261205-1" width="1280" height="660" loading="lazy" decoding="async" alt="" />
               </div>
 
               <div class="project-card__body">
@@ -409,8 +409,8 @@
                 <div class="calc-steps" id="calc-steps-bar" role="tablist" aria-label="Шаги калькулятора">
                   <span class="seg-thumb" aria-hidden="true"></span>
                   <button type="button" class="calc-tab is-active" data-step="1" role="tab" aria-selected="true">1. Формат</button>
-                  <button type="button" class="calc-tab" data-step="2" role="tab" aria-selected="false">2. Масштаб и функции</button>
-                  <button type="button" class="calc-tab" data-step="3" role="tab" aria-selected="false">3. Сроки и детали</button>
+                  <button type="button" class="calc-tab" data-step="2" role="tab" aria-selected="false">2. <span class="tab-long">Масштаб и функции</span><span class="tab-short">Масштаб</span></button>
+                  <button type="button" class="calc-tab" data-step="3" role="tab" aria-selected="false">3. <span class="tab-long">Сроки и детали</span><span class="tab-short">Сроки</span></button>
                 </div>
                 <div class="calc-stepper__track" aria-hidden="true">
                   <span class="calc-stepper__fill"></span>
@@ -458,7 +458,7 @@
 
                 <div class="calc-panel morph-panel" data-panel="2" role="tabpanel" hidden>
                   <h3 class="calc-panel__title">Масштаб и модули</h3>
-                  <p class="calc-panel__sub" id="calc-step2-sub">Выберите тип сайта и нужные функции, смета справа обновится сразу</p>
+                  <p class="calc-panel__sub" id="calc-step2-sub">Выберите тип сайта и нужные функции, смета обновится сразу</p>
                   <div class="calc-group">
                     <span class="calc-group__label">Формат проекта</span>
                     <div class="subtype-grid" id="calc-subtypes" role="radiogroup" aria-label="Формат проекта"></div>
@@ -701,8 +701,8 @@
 
       <div class="modal-tabs" id="modal-tabs-bar" role="tablist">
         <span class="seg-thumb" aria-hidden="true"></span>
-        <button type="button" class="calc-tab is-active" data-mtab="overview" role="tab" aria-selected="true">Что входит и тарифы</button>
-        <button type="button" class="calc-tab" data-mtab="tech" role="tab" aria-selected="false">Как строится и стек</button>
+        <button type="button" class="calc-tab is-active" data-mtab="overview" role="tab" aria-selected="true"><span class="tab-long">Что входит и тарифы</span><span class="tab-short">Тарифы</span></button>
+        <button type="button" class="calc-tab" data-mtab="tech" role="tab" aria-selected="false"><span class="tab-long">Как строится и стек</span><span class="tab-short">Стек и этапы</span></button>
       </div>
 
       <div class="morph-stage" id="modal-tab-stage">
@@ -836,6 +836,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="app.js?v=20261204-1"></script>
+  <script defer src="app.js?v=20261205-1"></script>
 </body>
 </html>

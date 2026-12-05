@@ -136,7 +136,7 @@
   const CALC = {
     web: {
       name: 'Сайт / веб-сервис',
-      step2Sub: 'Выберите тип сайта и нужные функции, смета справа обновится сразу',
+      step2Sub: 'Выберите тип сайта и нужные функции, смета обновится сразу',
       subtypes: [
         { key: 'web-landing', name: 'Лендинг', price: 7000, min: 3, max: 4, desc: 'Одностраничный сайт для презентации товара, услуги или мероприятия.', features: ['До 6–8 блоков под ваш контент', 'Форма заявки с уведомлением в Telegram', 'Адаптация под телефоны и планшеты', 'Базовая SEO-настройка'] },
         { key: 'web-shop', name: 'Каталог / магазин', price: 11000, min: 5, max: 7, desc: 'Многостраничный сайт или интернет-магазин с каталогом и фильтрами.', features: ['Каталог позиций с поиском и фильтрами', 'Корзина, заказ и онлайн-оплата', 'Админ-панель для товаров и заявок', 'Уведомления о заказах в Telegram'] },
@@ -151,7 +151,7 @@
     },
     bot: {
       name: 'Telegram-бот',
-      step2Sub: 'Выберите формат бота и нужные функции, смета справа обновится сразу',
+      step2Sub: 'Выберите формат бота и нужные функции, смета обновится сразу',
       subtypes: [
         { key: 'bot-lead', name: 'Бот для заявок', price: 3500, min: 2, max: 3, desc: 'Бот-визитка, анкета для заявок или автоматическая запись клиентов.', features: ['Меню с кнопками и переходами', 'Пересылка заявок вам в Telegram', 'Ответы на частые вопросы и прайс', 'Стабильная работа 24/7 на сервере'] },
         { key: 'bot-shop', name: 'Бот-магазин', price: 6500, min: 3, max: 5, desc: 'Продажа товаров или цифровых услуг прямо внутри Telegram.', features: ['Каталог с фото, описанием и ценами', 'Корзина и оплата картой или криптой', 'Автовыдача после подтверждения оплаты', 'Уведомления о заказах и остатках'] },
@@ -166,7 +166,7 @@
     },
     desktop: {
       name: 'Программа для Windows',
-      step2Sub: 'Выберите тип программы и нужные функции, смета справа обновится сразу',
+      step2Sub: 'Выберите тип программы и нужные функции, смета обновится сразу',
       subtypes: [
         { key: 'desk-parser', name: 'Парсер в Excel / CSV', price: 5000, min: 3, max: 4, desc: 'Сбор данных с нужных сайтов и выгрузка в аккуратную таблицу.', features: ['Парсинг нужных полей и категорий', 'Экспорт в Excel (.xlsx) или CSV', 'Конфиг с настройками и фильтрами', 'Запуск в один клик'] },
         { key: 'desk-auto', name: 'Автоматизация', price: 6500, min: 4, max: 6, desc: 'Автоматизация рутинных действий в браузере, формах и кабинетах.', features: ['Многопоточная обработка очередей', 'HTTP/SOCKS5-прокси и паузы', 'Повторные попытки при сбоях', 'Подробный лог и отчёт прогона'] },
@@ -371,18 +371,22 @@
     const active = barEl.querySelector('.calc-tab.is-active');
     if (!thumb || !active) return;
     const w = active.offsetWidth;
+    const h = active.offsetHeight;
     const x = active.offsetLeft;
-    if (!w) return;
+    const y = active.offsetTop;
+    if (!w || !h) return;
     if (instant || reduceMotion.matches) {
       const prev = thumb.style.transition;
       thumb.style.transition = 'none';
       thumb.style.width = `${w}px`;
-      thumb.style.transform = `translate3d(${x}px, 0, 0)`;
+      thumb.style.height = `${h}px`;
+      thumb.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       void thumb.offsetWidth;
       thumb.style.transition = prev;
     } else {
       thumb.style.width = `${w}px`;
-      thumb.style.transform = `translate3d(${x}px, 0, 0)`;
+      thumb.style.height = `${h}px`;
+      thumb.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     }
   }
 
