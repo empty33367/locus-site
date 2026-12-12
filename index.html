@@ -27,12 +27,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
+  <link rel="manifest" href="site.webmanifest?v=20261212-4" />
 
   <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script src="init.js?v=20261204-1"></script>
-  <link rel="stylesheet" href="styles.css?v=20261205-3" />
+  <script src="init.js?v=20261212-4"></script>
+  <link rel="stylesheet" href="styles.css?v=20261212-4" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,7 +93,7 @@
               "name": "Останутся ли у меня все файлы и будет ли помощь с запуском?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Все исходные файлы полностью передаются вам. Помогу установить проект на ваш сервер или компьютер и дам 30 дней бесплатной гарантии на исправление любых ошибок."
+                "text": "Все исходные файлы полностью передаются вам. Помогу установить проект на ваш сервер или компьютер. В течение 30 дней бесплатно исправляю ошибки в согласованных функциях."
               }
             },
             {
@@ -126,6 +126,7 @@
         <nav class="nav" aria-label="Навигация">
           <a href="#services">Услуги</a>
           <a href="#portfolio">Проекты</a>
+          <a href="#solutions">Демо</a>
           <a href="#calculator">Стоимость</a>
           <a href="#process">Как работаю</a>
           <a href="#faq">Вопросы</a>
@@ -144,6 +145,7 @@
         <div class="mobile-nav__inner">
           <a href="#services">Услуги</a>
           <a href="#portfolio">Проекты</a>
+          <a href="#solutions">Демо</a>
           <a href="#calculator">Стоимость</a>
           <a href="#process">Как работаю</a>
           <a href="#faq">Вопросы</a>
@@ -190,7 +192,7 @@
       <section id="services" class="band-mist">
         <div class="container">
           <div class="approach reveal">
-            <p class="approach__statement">Делаю сайты, ботов и программы под задачи бизнеса. Весь код пишу и проверяю лично</p>
+            <p class="approach__statement">Делаю сайты, ботов и программы под задачи бизнеса. Лично веду проект от обсуждения до запуска</p>
             <dl class="specs-list">
               <div class="specs-row">
                 <dt>Направления</dt>
@@ -206,7 +208,7 @@
               </div>
               <div class="specs-row">
                 <dt>Передача</dt>
-                <dd>Полные исходники, запуск на домене или VPS и 30 дней бесплатной поддержки</dd>
+                <dd>Полные исходники, запуск на домене или VPS и 30 дней на исправление ошибок</dd>
               </div>
             </dl>
           </div>
@@ -390,6 +392,23 @@
               </button>
             </article>
           </div>
+          <div id="solutions" class="reveal">
+            <div class="demo-head">
+              <h2 class="sec-title">Попробуйте в деле</h2>
+              <div id="demo-list" role="group" aria-label="Примеры решений"></div>
+            </div>
+            <div class="demo-panel">
+              <div id="demo-art" aria-hidden="true"></div>
+              <div class="demo-content">
+                <div id="demo-screen"></div>
+                <div class="demo-foot">
+                  <span>Разработка<strong id="demo-price"></strong></span>
+                  <button type="button" class="pill-cta" id="demo-order">Рассчитать проект</button>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">В демо можно попробовать все действия без реальной записи и оплаты.</p>
+          </div>
         </div>
       </section>
 
@@ -466,6 +485,7 @@
                   <div class="calc-group calc-group--last">
                     <span class="calc-group__label">Дополнительные модули</span>
                     <div class="opt-grid" id="calc-options"></div>
+                    <p class="template-row__desc" id="calc-included"></p>
                   </div>
                 </div>
 
@@ -486,7 +506,12 @@
                       <span class="subtype-btn__meta">+50% к смете</span>
                     </button>
                   </div>
-                  <div>
+                  <fieldset class="plan-field">
+                    <legend class="calc-group__label">Обслуживание после 30 дней гарантии</legend>
+                    <div class="plan-grid" id="maintenance"></div>
+                    <p class="template-row__desc" id="plan-details" aria-live="polite"></p>
+                  </fieldset>
+                  <div class="calc-group calc-group--last">
                     <label for="calc-note" class="calc-group__label">Описание задачи (необязательно)</label>
                     <textarea id="calc-note" name="calc-note" class="note-input" rows="3" maxlength="1000" autocomplete="off" placeholder="Коротко опишите, что должен делать сайт, бот или программа"></textarea>
                   </div>
@@ -506,6 +531,7 @@
               <div class="summary__days" id="calc-days">Срок: 3 – 4 дн.</div>
               <p class="summary__note">Точную цену фиксирую до старта. Верхняя граница зависит от сложности логики и интеграций.</p>
               <ul class="summary__list" id="calc-breakdown"></ul>
+              <p class="summary__note" id="monthly" hidden></p>
               <div class="summary__actions">
                 <a href="https://t.me/loxmoghot" target="_blank" rel="noopener noreferrer" class="pill-cta" id="calc-send">Отправить расчёт в Telegram</a>
                 <button type="button" class="btn-ghost" id="calc-copy">Скопировать смету</button>
@@ -562,8 +588,16 @@
         </div>
       </section>
 
+      <section id="support" class="band-mist">
+        <div class="container reveal">
+          <h2 class="sec-title">Обслуживание проекта</h2>
+          <p class="sec-sub">В первые 30 дней бесплатно исправляю ошибки в согласованных функциях. Дальше можно выбрать ежемесячное обслуживание. Хостинг, домен и платные сервисы оплачиваются отдельно.</p>
+          <div id="support-plans"></div>
+        </div>
+      </section>
+
       <!-- 6. FAQ -->
-      <section id="faq" class="band-mist">
+      <section id="faq" class="band-white">
         <div class="container split-layout">
           <div class="reveal">
             <h2 class="sec-title">Частые вопросы</h2>
@@ -622,7 +656,7 @@
               </button>
               <div class="faq-body">
                 <div class="faq-body__inner">
-                  <p>Все исходные файлы полностью передаются вам. Помогу установить проект на ваш сервер или компьютер и дам 30 дней бесплатной гарантии на исправление любых ошибок.</p>
+                  <p>Все исходные файлы полностью передаются вам. Помогу установить проект на ваш сервер или компьютер. В течение 30 дней бесплатно исправляю ошибки в согласованных функциях.</p>
                 </div>
               </div>
             </div>
@@ -836,6 +870,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="app.js?v=20261205-1"></script>
+  <script defer src="app.js?v=20261212-4"></script>
 </body>
 </html>

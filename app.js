@@ -139,29 +139,32 @@
       step2Sub: 'Выберите тип сайта и нужные функции, смета обновится сразу',
       subtypes: [
         { key: 'web-landing', name: 'Лендинг', price: 7000, min: 3, max: 4, desc: 'Одностраничный сайт для презентации товара, услуги или мероприятия.', features: ['До 6–8 блоков под ваш контент', 'Форма заявки с уведомлением в Telegram', 'Адаптация под телефоны и планшеты', 'Базовая SEO-настройка'] },
-        { key: 'web-shop', name: 'Каталог / магазин', price: 11000, min: 5, max: 7, desc: 'Многостраничный сайт или интернет-магазин с каталогом и фильтрами.', features: ['Каталог позиций с поиском и фильтрами', 'Корзина, заказ и онлайн-оплата', 'Админ-панель для товаров и заявок', 'Уведомления о заказах в Telegram'] },
-        { key: 'web-service', name: 'Веб-сервис / ЛК', price: 15000, min: 7, max: 10, desc: 'Веб-сервис с регистрацией, ролями и личным кабинетом.', features: ['Авторизация и личный кабинет', 'База данных заявок, статусов и оплат', 'Связка с Telegram-ботом и API', 'Панель управления со статистикой'] }
+        { key: 'web-shop', name: 'Каталог / магазин', price: 11000, min: 5, max: 7, desc: 'Многостраничный сайт или интернет-магазин с каталогом и фильтрами.', features: ['Каталог позиций с поиском и фильтрами', 'Корзина и оформление заказа', 'Админ-панель для товаров и заявок', 'Уведомления о заказах в Telegram'] },
+        { key: 'web-service', name: 'Веб-сервис / ЛК', price: 15000, min: 7, max: 10, desc: 'Веб-сервис с регистрацией, ролями и личным кабинетом.', features: ['Авторизация и личный кабинет', 'База данных заявок, статусов и оплат', 'Связка с Telegram-ботом и API', 'Панель управления со статистикой'] },
+        { key: 'web-calc', name: 'Сайт с расчётом цены', price: 19900, min: 5, max: 8, desc: 'Лендинг с расчётом стоимости по вашему прайсу.', features: ['До 6 блоков', 'Один калькулятор до 10 параметров', 'Смета и заявка в Telegram', 'Адаптация под смартфоны'] }
       ],
       options: [
         { key: 'web-admin', name: 'Админка и база данных', price: 3500, days: 1, desc: 'Управление страницами, товарами и заявками' },
         { key: 'web-pay', name: 'Приём онлайн-оплаты', price: 3500, days: 1, desc: 'Оплата картой или СБП с фиксацией статуса' },
         { key: 'web-tg', name: 'Уведомления в Telegram', price: 1500, days: 0, desc: 'Пересылка всех форм и заказов вам в чат' },
-        { key: 'web-deploy', name: 'Домен, SSL и запуск', price: 2000, days: 1, desc: 'Подбор хостинга, HTTPS и выкладка проекта' }
+        { key: 'web-deploy', name: 'Настройка хостинга и SSL', price: 2000, days: 1, desc: 'Настройка нового хостинга, DNS и HTTPS' }
       ]
     },
     bot: {
       name: 'Telegram-бот',
       step2Sub: 'Выберите формат бота и нужные функции, смета обновится сразу',
       subtypes: [
-        { key: 'bot-lead', name: 'Бот для заявок', price: 3500, min: 2, max: 3, desc: 'Бот-визитка, анкета для заявок или автоматическая запись клиентов.', features: ['Меню с кнопками и переходами', 'Пересылка заявок вам в Telegram', 'Ответы на частые вопросы и прайс', 'Стабильная работа 24/7 на сервере'] },
-        { key: 'bot-shop', name: 'Бот-магазин', price: 6500, min: 3, max: 5, desc: 'Продажа товаров или цифровых услуг прямо внутри Telegram.', features: ['Каталог с фото, описанием и ценами', 'Корзина и оплата картой или криптой', 'Автовыдача после подтверждения оплаты', 'Уведомления о заказах и остатках'] },
-        { key: 'bot-webapp', name: 'Бот + панель / Mini App', price: 10000, min: 5, max: 8, desc: 'Сложный бот с базой данных, веб-панелью или встроенным Mini App.', features: ['База пользователей и истории заказов', 'Веб-админка: рассылки и статистика', 'Реферальная система и промокоды', 'Интеграция с CRM, таблицами или сайтом'] }
+        { key: 'bot-lead', name: 'Бот для заявок', price: 3500, min: 2, max: 3, desc: 'Бот-визитка, анкета для заявок или сбор контактов.', features: ['Меню с кнопками и переходами', 'Пересылка заявок вам в Telegram', 'Ответы на частые вопросы и прайс', 'Запуск на подготовленном сервере'] },
+        { key: 'bot-shop', name: 'Бот-магазин', price: 6500, min: 3, max: 5, desc: 'Продажа товаров или цифровых услуг прямо внутри Telegram.', features: ['Каталог с фото, описанием и ценами', 'Корзина и оформление заказа', 'Ручное подтверждение заказа продавцом', 'Уведомления о заказах и остатках'] },
+        { key: 'bot-webapp', name: 'Бот + панель / Mini App', price: 10000, min: 5, max: 8, desc: 'Сложный бот с базой данных, веб-панелью или встроенным Mini App.', features: ['База пользователей и истории заказов', 'Веб-админка и статистика', 'Промокоды и скидки', 'Интеграция с CRM, таблицами или сайтом'] },
+        { key: 'bot-booking', name: 'Бот для записи', price: 14900, min: 5, max: 7, desc: 'Запись на услуги и мероприятия в Telegram.', features: ['Одно расписание', 'Бронь и отмена', 'Напоминание о записи', 'Список участников для организатора'] },
+        { key: 'bot-support', name: 'Бот поддержки', price: 9900, min: 4, max: 6, desc: 'Обращения клиентов в одном чате команды.', features: ['Приём вопросов', 'Номер обращения', 'Ответ из чата команды', 'Закрытие обращения'] }
       ],
       options: [
         { key: 'bot-pay', name: 'Приём оплат (карты / крипта)', price: 3500, days: 1, desc: 'Оплата и автовыдача товара после подтверждения' },
         { key: 'bot-admin', name: 'Веб-админка / таблицы', price: 3000, days: 2, desc: 'Управление каталогом и выгрузка в Google Sheets' },
         { key: 'bot-ref', name: 'Рассылки и рефералка', price: 2500, days: 1, desc: 'Сегментированные рассылки, бонусы и приглашения' },
-        { key: 'bot-server', name: 'Настройка сервера 24/7', price: 2000, days: 1, desc: 'Запуск на VPS, автоперезапуск и резервные копии' }
+        { key: 'bot-server', name: 'Подготовка нового VPS', price: 2000, days: 1, desc: 'Настройка окружения, автоперезапуска и резервных копий' }
       ]
     },
     desktop: {
@@ -170,7 +173,9 @@
       subtypes: [
         { key: 'desk-parser', name: 'Парсер в Excel / CSV', price: 5000, min: 3, max: 4, desc: 'Сбор данных с нужных сайтов и выгрузка в аккуратную таблицу.', features: ['Парсинг нужных полей и категорий', 'Экспорт в Excel (.xlsx) или CSV', 'Конфиг с настройками и фильтрами', 'Запуск в один клик'] },
         { key: 'desk-auto', name: 'Автоматизация', price: 6500, min: 4, max: 6, desc: 'Автоматизация рутинных действий в браузере, формах и кабинетах.', features: ['Многопоточная обработка очередей', 'HTTP/SOCKS5-прокси и паузы', 'Повторные попытки при сбоях', 'Подробный лог и отчёт прогона'] },
-        { key: 'desk-gui', name: 'Утилита с окном (GUI)', price: 8500, min: 5, max: 7, desc: 'Полноценное приложение для Windows с кнопками и прогресс-баром.', features: ['Окно управления с прогресс-баром', 'Сохранение профилей и настроек', 'Готовая сборка без установки Python', 'При желании отчёты в Telegram'] }
+        { key: 'desk-gui', name: 'Утилита с окном (GUI)', price: 8500, min: 5, max: 7, desc: 'Полноценное приложение для Windows с кнопками и прогресс-баром.', features: ['Окно управления с прогресс-баром', 'Сохранение профилей и настроек', 'Готовая сборка без установки Python', 'При желании отчёты в Telegram'] },
+        { key: 'desk-excel', name: 'Сверка прайсов', price: 9900, min: 3, max: 5, desc: 'Сравнение двух таблиц Excel по артикулу.', features: ['Два согласованных шаблона XLSX', 'Поиск новых и удалённых позиций', 'Отчёт об изменениях цен', 'Окно выбора файлов для Windows'] },
+        { key: 'desk-docs', name: 'Генератор документов', price: 9900, min: 4, max: 6, desc: 'Заполнение шаблона из таблицы.', features: ['Один шаблон DOCX', 'Загрузка XLSX', 'Документ на каждую строку', 'Проверка обязательных полей'] }
       ],
       options: [
         { key: 'desk-xlsx', name: 'Форматированный Excel', price: 2000, days: 1, desc: 'Чистые листы с фильтрами и шириной колонок' },
@@ -278,7 +283,7 @@
       ],
       extUrl: '',
       extLabel: '',
-      preset: { service: 'web', subtype: 'web-landing', opts: ['web-tg', 'web-deploy'] }
+      preset: { service: 'web', subtype: 'web-calc', opts: ['web-deploy'] }
     },
     'demo-crm': {
       badge: 'Пример решения',
@@ -296,7 +301,7 @@
       ],
       extUrl: '',
       extLabel: '',
-      preset: { service: 'web', subtype: 'web-service', opts: ['web-admin', 'web-tg'] }
+      preset: { service: 'web', subtype: 'web-service', opts: [] }
     },
     'demo-parser': {
       badge: 'Пример решения',
@@ -509,6 +514,40 @@
     stepHint.textContent = `Шаг ${state.step} из 3`;
   }
 
+  // Exclude features already priced into the selected package.
+  const bundled = {
+    'web-landing': ['web-tg'], 'web-calc': ['web-tg'],
+    'web-shop': ['web-admin', 'web-tg'], 'web-service': ['web-admin', 'web-tg'],
+    'bot-webapp': ['bot-admin'], 'desk-auto': ['desk-proxy'],
+    'desk-gui': ['desk-gui'], 'desk-excel': ['desk-gui'],
+    'cust-api': ['cust-api'], 'cust-speed': ['cust-opt']
+  };
+  const plans = [
+    { name: 'Без обслуживания', price: 0, desc: 'В течение 30 дней исправляю ошибки в согласованных функциях бесплатно.' },
+    { name: 'Базовый', price: 1490, desc: 'Раз в месяц проверяю работу проекта и наличие резервных копий.' },
+    { name: 'Стандарт', price: 3990, desc: 'Базовая проверка и до 2 часов доработок в месяц.' },
+    { name: 'Расширенный', price: 7990, desc: 'Базовая проверка, приоритетная связь и до 5 часов доработок в месяц.' }
+  ];
+  const maintenance = document.getElementById('maintenance');
+  for (const [index, plan] of plans.entries()) {
+    const choice = document.createElement('label');
+    choice.className = 'subtype-btn plan-choice';
+    choice.innerHTML = `<input type="radio" name="maintenance" value="${index}" ${index === 0 ? 'checked' : ''}>
+      <span class="subtype-btn__name">${plan.price ? plan.name : 'Без подписки'}</span>
+      <span class="subtype-btn__meta">${plan.price ? rub(plan.price) + '/мес.' : 'Без доплаты'}</span>`;
+    maintenance.append(choice);
+    if (!plan.price) continue;
+    const row = document.createElement('article');
+    row.className = 'template-row';
+    row.innerHTML = `<div><h3 class="template-row__title">${plan.name}</h3>
+      <p class="template-row__desc">${plan.desc}</p></div>
+      <strong>${rub(plan.price)}/мес.</strong>
+      <a class="link-action" href="https://t.me/loxmoghot">Обсудить тариф ›</a>`;
+    row.querySelector('a').href = buildTelegramUrl(['Здравствуйте! Интересует обслуживание проекта.', plan.name + ' · ' + rub(plan.price) + '/мес.', plan.desc]);
+    document.getElementById('support-plans').append(row);
+  }
+  maintenance.onchange = () => updateCalc(true);
+
   function renderStep2() {
     const cfg = CALC[state.service];
     document.getElementById('calc-step2-sub').textContent = cfg.step2Sub;
@@ -522,7 +561,11 @@
       btn.onclick = () => { state.subtype = btn.dataset.st; renderStep2(); updateCalc(false); };
     });
 
-    optionsEl.innerHTML = cfg.options.map((o) => {
+    const selected = cfg.subtypes.find(s => s.key === state.subtype);
+    document.getElementById('calc-included').textContent = 'В цене — ' + selected.features.join(', ') + '. Запуск на подготовленной площадке включён. Хостинг и платные сервисы отдельно.';
+    const included = bundled[state.subtype] || [];
+    included.forEach(key => state.opts.delete(key));
+    optionsEl.innerHTML = cfg.options.filter(o => !included.includes(o.key)).map((o) => {
       const checked = state.opts.has(o.key);
       return `
         <label class="opt-card ${checked ? 'is-checked' : ''}">
@@ -553,7 +596,7 @@
     const rows = [[`${cfg.name} · ${st.name}`, rub(st.price)]];
     const names = [];
     cfg.options.forEach((o) => {
-      if (!state.opts.has(o.key)) return;
+      if (!state.opts.has(o.key) || bundled[st.key]?.includes(o.key)) return;
       addPrice += o.price;
       addDays += o.days;
       names.push(o.name);
@@ -579,6 +622,12 @@
       `• Срочность: ${state.urgLabel}`,
       `• Ориентир: ${priceRangeTxt} (${minD}–${maxD} дн.)`
     ];
+    const plan = plans[maintenance.querySelector('input:checked').value];
+    document.getElementById('plan-details').textContent = plan.desc;
+    const monthly = document.getElementById('monthly');
+    monthly.hidden = !plan.price;
+    monthly.textContent = plan.price ? `Отдельно после 30 дней — ${plan.name}, ${rub(plan.price)}/мес.` : '';
+    if (plan.price) lines.push('• ' + monthly.textContent);
     if (note) lines.push(`• Описание: ${note}`);
     currentSummaryText = lines.join('\n');
     sendBtn.href = buildTelegramUrl(lines);
@@ -653,6 +702,147 @@
   }
 
   // Process live counter + progress bar
+  // Local examples use the same pricing data as the calculator.
+  const demos = [
+    { title: 'Locus Booking', subtitle: 'Запись', service: 'bot', key: 'bot-booking' },
+    { title: 'Locus Excel', subtitle: 'Прайсы', service: 'desktop', key: 'desk-excel' },
+    { title: 'Locus Shop', subtitle: 'Магазин', service: 'bot', key: 'bot-shop', opts: ['bot-pay'] }
+  ];
+  const demoList = document.getElementById('demo-list');
+  const demoScreen = document.getElementById('demo-screen');
+  let activeDemo = demos[0];
+  const demoState = { slot: '18:00', booked: false, count: 1, checkout: false, changed: false };
+  const demoIcons = [
+    '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/>',
+    '<path d="M5 7h14l2 14H3L5 7Zm4 2V6a3 3 0 0 1 6 0v3"/>'
+  ];
+  const demoArt = document.getElementById('demo-art');
+  function illustration(index) {
+    const gradients = [
+      ['#fefeff','#d7e6fb'],['#e3efff','#a3bde5'],['#becef2','#7699cc'],
+      ['#77bdff','#2078fc'],['#258aff','#004ddb'],['#135fed','#023aa5'],
+      ['#66ddae','#109168'],['#bcb2ff','#6950dd']
+    ].map(([a,b],i) => `<linearGradient id="demo-g${i}" x2=".35" y2="1">
+      <stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
+    function die(x,y,scale,rotation,blue) {
+      const pip = (list,transform) => `<g transform="${transform}" fill="${blue ? '#fff' : '#2459b4'}">
+        ${list.map(([u,v])=>`<circle cx="${u}" cy="${v}" r="8.5"/>`).join('')}</g>`;
+      const base = blue ? 3 : 0;
+      return `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})" stroke-linejoin="round">
+        <path fill="url(#demo-g${base+2})" d="M0-94 Q8-94 15-90L89-53Q100-47 100-36V36Q100 48 90 53L12 92Q0 98-12 92L-90 53Q-100 48-100 36V-36Q-100-47-89-53L-15-90Q-8-94 0-94"/>
+        <path fill="url(#demo-g${base+1})" d="M-100-36Q-100-47-89-53L0-8V95Q-6 95-12 92L-90 53Q-100 48-100 36Z"/>
+        <path fill="url(#demo-g${base})" d="M-89-53L-15-90Q0-98 15-90L89-53Q102-46 89-39L12 0Q0 6-12 0L-89-39Q-102-46-89-53"/>
+        <path d="M-94-41L-12 0Q0 6 12 0L94-41M0 4V88" stroke="#fff" opacity=".38" stroke-width="2" fill="none"/>
+        ${pip(blue?[[0,0]]:[[-25,-25],[25,25],[0,0],[-25,25],[25,-25]],'matrix(1 .5 -1 .5 0 -46)')}
+        ${pip(blue?[[-24,-24],[24,24]]:[[-24,-24],[0,0],[24,24]],'matrix(1 .5 0 .92 -50 24)')}
+        ${pip(blue?[[-24,-24],[24,24],[-24,24],[24,-24]]:[[0,0]],'matrix(1 -.5 0 .92 50 24)')}
+      </g>`;
+    }
+    const subjects = [
+      die(238,115,.78,13,false)+die(131,171,.89,-12,true),
+      `<g transform="rotate(10 220 130)"><rect x="128" y="35" rx="15" width="158" height="195" fill="#87d6b2"/></g>
+      <g transform="rotate(-9 178 140)"><rect x="80" y="36" width="185" height="212" rx="17" fill="white"/>
+      <rect x="98" y="58" width="149" height="33" rx="5" fill="url(#demo-g6)"/>
+      <path d="M98 110h149m-149 28h149m-149 28h149m-149 28h149m-149 28h149M144 98v124m53-124v124" stroke="#d4eae3" stroke-width="4"/>
+      <rect x="147" y="141" width="47" height="22" fill="#7edbb6"/></g>
+      <rect x="194" y="142" width="107" height="83" rx="16" fill="url(#demo-g6)"/>
+      <path d="M217 198l18-20 15 9 25-24m-15 0h15v15" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
+      `<g transform="rotate(-9 180 140)"><path d="M140 112V74a44 44 0 1 1 88 0v38" fill="none" stroke="#775cda" stroke-width="13"/>
+      <path d="M95 81h177l19 145-32 19H82Z" fill="#5745b4"/>
+      <path d="M95 81h154l10 164H82Z" fill="url(#demo-g7)"/>
+      <path d="M129 109v12a42 42 0 1 0 84 0v-12" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+      <path d="M218 173l34-12 41 41-42 42-41-41Z" fill="#fff"/><circle cx="230" cy="184" r="6" fill="#7764d7"/></g>`
+    ];
+    return `<svg viewBox="0 0 360 280" aria-hidden="true"><defs>${gradients}</defs>${subjects[index]}</svg>`;
+  }
+  function renderDemo() {
+    const d = demoState;
+    const index = demos.indexOf(activeDemo);
+    if (demoArt.dataset.index !== String(index)) {
+      demoArt.dataset.index = index;
+      demoArt.innerHTML = illustration(index);
+    }
+    const cfg = CALC[activeDemo.service];
+    const tier = cfg.subtypes.find(t => t.key === activeDemo.key);
+    const extra = cfg.options.filter(o => activeDemo.opts?.includes(o.key));
+    const price = extra.reduce((total, o) => total + o.price, tier.price);
+    document.getElementById('demo-price').textContent = 'от ' + rub(price);
+    const action = (id, label, attrs = '') =>
+      `<button type="button" class="demo-action" data-action="${id}" ${attrs}>${label}</button>`;
+    const heading = title => `<div class="demo-product">${activeDemo.title}</div><h3>${title}</h3>`;
+    if (activeDemo.key === 'bot-booking') {
+      const seats = (d.slot === '18:00' ? 3 : 5) - Number(d.booked);
+      demoScreen.innerHTML = heading('Вечер настольных игр') + `
+        <p role="status">${d.booked ? 'Место за вами. Суббота в ' + d.slot : 'Суббота · Выберите время'}</p>
+        <div class="demo-actions">${d.booked ? action('cancel','Отменить запись') :
+          ['18:00','20:00'].map(time => action(time,time,`aria-pressed="${d.slot === time}"`)).join('') + action('book','Записаться')}</div>
+        <div class="seats"><span aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i<seats?'free':''}"></i>`).join('')}</span>
+          <span aria-live="polite">Свободно ${seats} из 8 мест</span></div>`;
+    } else if (activeDemo.key === 'desk-excel') {
+      const pairs = [['A-101',1200,1350],['B-204',900,900],['C-318',1800,1590],['D-420',null,790]];
+      const rows = pairs.filter(([,a,b]) => !d.changed || a !== b);
+      demoScreen.innerHTML = heading('Сверка прайсов') + `
+        <table aria-label="Изменения цен в рублях"><thead><tr><th>Артикул</th><th>Было</th><th>Стало</th><th>Разница</th></tr></thead>
+        <tbody>${rows.map(([sku,a,b]) => `<tr><td>${sku}</td><td>${a ?? '—'}</td><td>${b}</td><td>${a === null ? 'Новый' : (b > a ? '+' : '') + (b-a)}</td></tr>`).join('')}</tbody></table>
+        <div class="demo-actions">${action('filter',d.changed ? 'Все позиции' : 'Только изменения')}
+        ${action('download','Скачать CSV')}</div>`;
+      demoScreen.querySelector('[data-action="download"]').onclick = () => {
+        const csv = ['Артикул;Было;Стало;Разница', ...rows.map(([sku,a,b]) => [sku,a,b,a === null ? 'Новый' : b-a].join(';'))].join('\r\n');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob(['\ufeff',csv], { type:'text/csv;charset=utf-8' }));
+        link.download = 'locus-prices.csv';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      };
+    } else {
+      demoScreen.innerHTML = heading('Шаблон планировщика') + `
+        <p class="project-card__desc" role="status">${d.checkout ? 'Демо-заказ оформлен. Списаний нет.' : 'Лицензии · 490 ₽ за штуку'}<br>${d.count} шт. · Итого ${rub(490*d.count)}</p>
+        <div class="demo-actions">${d.checkout ? action('reset','Начать заново') :
+          action('minus','−','aria-label="Уменьшить количество"'+(d.count === 1 ? ' disabled' : '')) +
+          action('plus','+','aria-label="Увеличить количество"'+(d.count === 10 ? ' disabled' : '')) +
+          action('checkout','Демо-заказ')}</div>
+        <p class="template-row__desc">В расчёт разработки включён модуль приёма платежей.</p>`;
+    }
+  }
+  demoScreen.addEventListener('click', event => {
+    const key = event.target.closest('[data-action]')?.dataset.action;
+    if (!key || key === 'download') return;
+    switch (key) {
+      case '18:00': case '20:00': demoState.slot = key; break;
+      case 'book': demoState.booked = true; break;
+      case 'cancel': demoState.booked = false; break;
+      case 'filter': demoState.changed = !demoState.changed; break;
+      case 'minus': demoState.count--; break;
+      case 'plus': demoState.count++; break;
+      case 'checkout': demoState.checkout = true; break;
+      case 'reset': demoState.count = 1; demoState.checkout = false; break;
+    }
+    renderDemo();
+    const fallback = {book:'cancel',cancel:'book',checkout:'reset',reset:'checkout',plus:'minus',minus:'plus'};
+    (demoScreen.querySelector(`[data-action="${key}"]:enabled`) ||
+      demoScreen.querySelector(`[data-action="${fallback[key]}"]`))?.focus({preventScroll:true});
+  });
+  demos.forEach((demo,index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls','demo-screen');
+    button.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${demoIcons[index]}</svg>${demo.subtitle}`;
+    button.setAttribute('aria-pressed', String(demo === activeDemo));
+    button.onclick = () => {
+      activeDemo = demo;
+      for (const other of demoList.children) other.setAttribute('aria-pressed', String(button === other));
+      renderDemo();
+    };
+    demoList.append(button);
+  });
+  document.getElementById('demo-order').onclick = () => {
+    jumpToCalc(activeDemo.service, activeDemo.key, activeDemo.opts || []);
+    document.getElementById('calculator').setAttribute('tabindex','-1');
+    document.getElementById('calculator').focus({preventScroll:true});
+  };
+  renderDemo();
+
   const processItems = Array.from(document.querySelectorAll('#process-stack .process-item'));
   const processNumEl = document.getElementById('process-active-num');
   const processBarEl = document.getElementById('process-progress');
@@ -922,7 +1112,7 @@
     showToast('Подобрал подходящий формат в калькуляторе');
   };
 
-  document.querySelectorAll('.project-card, .template-row').forEach((card) => {
+  document.querySelectorAll('.project-card[data-project], .template-row[data-project]').forEach((card) => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('button, a')) return;
       openProjectModal(card.dataset.project);
