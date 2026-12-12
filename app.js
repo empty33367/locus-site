@@ -3,19 +3,20 @@
   const TG_PATH = '/loxmoghot';
   const TG_BASE = `${TG_ORIGIN}${TG_PATH}`;
   const MAX_NOTE_LENGTH = 1000;
+  const MAX_TELEGRAM_TEXT_LENGTH = 4096;
 
   const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
 
-  const sanitizeNote = (raw) => {
+  const sanitizeNote = (raw, maxLength = MAX_NOTE_LENGTH) => {
     if (typeof raw !== 'string') return '';
     return raw
       .replace(/\r\n?/g, '\n')
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
       .replace(/\n{3,}/g, '\n\n')
       .trim()
-      .slice(0, MAX_NOTE_LENGTH);
+      .slice(0, maxLength);
   };
 
   const buildTelegramUrl = (lines) => {
@@ -38,7 +39,7 @@
         !parsed.password &&
         !parsed.port;
       if (!trusted) return { safeHref: TG_BASE, payload: '' };
-      const payload = sanitizeNote(parsed.searchParams.get('text') || '');
+      const payload = sanitizeNote(parsed.searchParams.get('text') || '', MAX_TELEGRAM_TEXT_LENGTH);
       const safe = new URL(TG_PATH, TG_ORIGIN);
       if (payload) safe.searchParams.set('text', payload);
       return { safeHref: safe.toString(), payload };
@@ -105,7 +106,7 @@
         }
         const from = { ...cur };
         const start = performance.now();
-        const dur = 260;
+        const dur = 160;
         const step = (now) => {
           const t = Math.min(1, (now - start) / dur);
           const e = 1 - Math.pow(1 - t, 3);
@@ -353,7 +354,7 @@
     }
     stageEl.style.height = `${fromH}px`;
     void stageEl.offsetHeight;
-    stageEl.style.transition = 'height 280ms cubic-bezier(0.23, 1, 0.32, 1)';
+    stageEl.style.transition = 'height 160ms cubic-bezier(0.23, 1, 0.32, 1)';
     stageEl.style.height = `${toH}px`;
 
     const done = () => {
@@ -367,7 +368,7 @@
       if (e.target === stageEl && e.propertyName === 'height') done();
     };
     stageEl.addEventListener('transitionend', onEnd);
-    morphTimers.set(stageEl, setTimeout(done, 330));
+    morphTimers.set(stageEl, setTimeout(done, 190));
   }
 
   function syncSegThumb(barEl, instant = false) {
@@ -434,39 +435,44 @@
     map.forEach((_, id) => { const s = document.getElementById(id); if (s) navObs.observe(s); });
   }
 
-  // Staggered Hero entrance on load + scroll reveal
-  const heroRevealEls = Array.from(document.querySelectorAll('.reveal[data-hero]'))
-    .sort((a, b) => Number(a.dataset.hero) - Number(b.dataset.hero));
-  const scrollRevealEls = Array.from(document.querySelectorAll('.reveal:not([data-hero])'));
+  // Local previews. No requests or bookings leave this page.
+  const routes = [
+    ['Туры по Кавказу', 'Авторские маршруты в горах', 'Выбрать тур →'],
+    ['Домбай', '5 дней · 12–16 июля', 'Следующий тур →'],
+    ['Приэльбрусье', '7 дней · 3–9 августа', 'Все туры →']
+  ];
+  let routeIndex = 0;
+  document.getElementById('route').onclick = (event) => {
+    routeIndex = (routeIndex + 1) % routes.length;
+    const [title, info, label] = routes[routeIndex];
+    document.getElementById('route-title').textContent = title;
+    document.getElementById('route-info').textContent = info;
+    event.currentTarget.textContent = label;
+  };
 
-  if (reduceMotion.matches) {
-    [...heroRevealEls, ...scrollRevealEls].forEach((el) => el.classList.add('is-visible'));
-  } else {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        heroRevealEls.forEach((el, idx) => {
-          el.style.setProperty('--stagger', `${idx * 65}ms`);
-          el.classList.add('is-visible');
-        });
-      });
-    });
+  const message = document.querySelector('.message');
+  const times = document.querySelectorAll('.slots button');
+  times.forEach(button => {
+    button.setAttribute('aria-pressed', 'false');
+    button.onclick = () => {
+      const selected = button.getAttribute('aria-pressed') === 'false';
+      times.forEach(time => time.setAttribute('aria-pressed', String(selected && time === button)));
+      message.firstChild.textContent = selected
+        ? `Демо-запись на ${button.textContent}` : 'На какое время записать?';
+    };
+  });
 
-    if ('IntersectionObserver' in window) {
-      const rObs = new IntersectionObserver((entries, obs) => {
-        let batch = 0;
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.style.setProperty('--stagger', `${Math.min(batch * 45, 135)}ms`);
-          batch += 1;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        });
-      }, { threshold: 0.04 });
-      scrollRevealEls.forEach((el) => rObs.observe(el));
-    } else {
-      scrollRevealEls.forEach((el) => el.classList.add('is-visible'));
-    }
-  }
+  const exportBtn = document.getElementById('export-btn');
+  exportBtn.onclick = () => {
+    const rows = ['Артикул;Цена', ...Array.from({ length: 72 }, (_, i) => `LD-${100 + i};${850 + i * 25}`)];
+    const file = new Blob(['\uFEFF', rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'locus-demo.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    showToast('Экспортировано 72 демо-позиции');
+  };
 
   // Calculator
   const state = { step: 1, service: 'web', subtype: 'web-landing', opts: new Set(), mult: 1, daysMult: 1, urgLabel: 'Стандартно (без доплаты)' };
@@ -720,13 +726,13 @@
   const demoArt = document.getElementById('demo-art');
   function illustration(index) {
     const gradients = [
-      ['#fefeff','#d7e6fb'],['#e3efff','#a3bde5'],['#becef2','#7699cc'],
-      ['#77bdff','#2078fc'],['#258aff','#004ddb'],['#135fed','#023aa5'],
-      ['#66ddae','#109168'],['#bcb2ff','#6950dd']
+      ['#fefeff','#dce6e6'],['#e3eff0','#a0b8bc'],['#bbcfd0','#709699'],
+      ['#64bbae','#087267'],['#319e92','#06584e'],['#14746b','#08433e'],
+      ['#66ddae','#109168'],['#7abeb2','#115c53']
     ].map(([a,b],i) => `<linearGradient id="demo-g${i}" x2=".35" y2="1">
       <stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
     function die(x,y,scale,rotation,blue) {
-      const pip = (list,transform) => `<g transform="${transform}" fill="${blue ? '#fff' : '#2459b4'}">
+      const pip = (list,transform) => `<g transform="${transform}" fill="${blue ? '#fff' : '#145f56'}">
         ${list.map(([u,v])=>`<circle cx="${u}" cy="${v}" r="8.5"/>`).join('')}</g>`;
       const base = blue ? 3 : 0;
       return `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${scale})" stroke-linejoin="round">
@@ -748,11 +754,11 @@
       <rect x="147" y="141" width="47" height="22" fill="#7edbb6"/></g>
       <rect x="194" y="142" width="107" height="83" rx="16" fill="url(#demo-g6)"/>
       <path d="M217 198l18-20 15 9 25-24m-15 0h15v15" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
-      `<g transform="rotate(-9 180 140)"><path d="M140 112V74a44 44 0 1 1 88 0v38" fill="none" stroke="#775cda" stroke-width="13"/>
-      <path d="M95 81h177l19 145-32 19H82Z" fill="#5745b4"/>
+      `<g transform="rotate(-9 180 140)"><path d="M140 112V74a44 44 0 1 1 88 0v38" fill="none" stroke="#09594e" stroke-width="13"/>
+      <path d="M95 81h177l19 145-32 19H82Z" fill="#064a41"/>
       <path d="M95 81h154l10 164H82Z" fill="url(#demo-g7)"/>
       <path d="M129 109v12a42 42 0 1 0 84 0v-12" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
-      <path d="M218 173l34-12 41 41-42 42-41-41Z" fill="#fff"/><circle cx="230" cy="184" r="6" fill="#7764d7"/></g>`
+      <path d="M218 173l34-12 41 41-42 42-41-41Z" fill="#fff"/><circle cx="230" cy="184" r="6" fill="#12655a"/></g>`
     ];
     return `<svg viewBox="0 0 360 280" aria-hidden="true"><defs>${gradients}</defs>${subjects[index]}</svg>`;
   }
@@ -858,7 +864,7 @@
       processNumEl.animate([
         { opacity: 0.25, transform: `translate3d(0, ${dir * 10}px, 0)` },
         { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-      ], { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      ], { duration: 160, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     }
     processBarEl.dataset.activeStep = String(step);
     processItems.forEach((item) => item.classList.toggle('is-active', Number(item.dataset.step) === step));
@@ -1065,6 +1071,7 @@
   };
 
   document.querySelectorAll('.service-row').forEach((row) => {
+    row.querySelector('.quick-calc').onclick = () => jumpToCalc(row.dataset.service);
     row.addEventListener('click', (e) => {
       if (e.target.closest('button, a')) return;
       openServiceModal(row.dataset.service);

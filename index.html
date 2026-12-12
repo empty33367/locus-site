@@ -27,12 +27,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest?v=20261212-4" />
+  <link rel="manifest" href="site.webmanifest?v=20261212-5" />
 
   <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script src="init.js?v=20261212-4"></script>
-  <link rel="stylesheet" href="styles.css?v=20261212-4" />
+  <script src="init.js?v=20261212-5"></script>
+  <link rel="stylesheet" href="styles.css?v=20261212-5" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,7 +58,7 @@
             "Разработка сайтов и веб-сервисов",
             "Разработка Telegram-ботов",
             "Разработка программ для Windows",
-            "Доработка и ремонт проектов"
+            "Доработка проектов"
           ]
         },
         {
@@ -133,7 +133,7 @@
         </nav>
 
         <div class="header__actions">
-          <a href="https://t.me/loxmoghot" target="_blank" rel="noopener noreferrer" class="pill-cta pill-cta--sm">Обсудить проект</a>
+          <a href="https://t.me/loxmoghot" target="_blank" rel="noopener noreferrer" class="pill-cta pill-cta--sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.4c-.5-.4-1.1-.3-2 .1L2.6 10.2c-1.9.8-1.8 1.7-.3 2.2l4.4 1.4 10.5-6.6c.5-.3.9-.1.5.3l-8.5 7.7 8.3 6c1 .6 1.6.1 1.9-1.1L22.2 5c.1-.7 0-1.3-.4-1.6Z"/></svg>Обсудить проект</a>
           <button type="button" class="burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
             <span></span>
             <span></span>
@@ -158,31 +158,46 @@
       <section id="hero">
         <div class="container">
           <div class="hero__head">
-            <p class="hero__eyebrow reveal" data-hero="0" translate="no">Locus Dev</p>
-            <h1 class="hero__title reveal" data-hero="1">Сайты, <span class="nowrap">Telegram-боты</span> и программы для Windows под ключ</h1>
-            <p class="hero__lead reveal" data-hero="2">Работа напрямую с разработчиком, без менеджеров и наценок агентств</p>
-            <div class="hero__actions reveal" data-hero="3">
-              <a href="#calculator" class="pill-cta">Рассчитать стоимость</a>
-              <a href="#portfolio" class="link-action"><span class="link-action__text">Смотреть проекты</span> <span class="chev" aria-hidden="true">›</span></a>
+            <h1 class="hero__title">Сайты, Telegram-боты<br> и программы<br> для Windows <span>под ключ</span></h1>
+            <p class="hero__lead">Работаете напрямую с разработчиком, без менеджеров и агентских наценок. Берусь и за доработку готовых проектов.</p>
+            <div class="hero__actions">
+              <a href="#calculator" class="pill-cta">Рассчитать стоимость <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+              <a href="#portfolio" class="btn-ghost">Смотреть проекты</a>
             </div>
+            <dl class="facts">
+              <div><dt>Первый запуск</dt><dd>От 2 дней</dd></div>
+              <div><dt>Исходный код</dt><dd>100% ваш</dd></div>
+              <div><dt>Поддержка</dt><dd>30 дней</dd></div>
+            </dl>
           </div>
 
-          <div class="hero__media reveal" data-hero="4">
-            <img src="hero-studio.jpg?v=20261205-1" width="1280" height="720" fetchpriority="high" decoding="async" alt="Ноутбук и смартфон для веб-сервисов, Telegram-ботов и программ Windows" />
-          </div>
-
-          <div class="hero__facts tabular reveal" data-hero="5" aria-label="Ключевые условия">
-            <div class="hero__fact">
-              <span class="hero__fact-val">От 2 дней</span>
-              <span class="hero__fact-label">Первый запуск</span>
+          <div class="samples" role="group" aria-labelledby="samples-label">
+            <p class="samples__label" id="samples-label">Интерактивные демо</p>
+            <div class="sample travel">
+              <div class="browser-bar"><i aria-hidden="true"></i><span>vershina.travel</span></div>
+              <div class="mountains">
+                <strong><svg width="26" height="20" viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><path d="M0 18 10 1l3 5-7 12zm9 0 8-14 9 14h-6l-3-5-3 5z"/></svg> Вершина</strong>
+                <div aria-live="polite">
+                  <b id="route-title">Туры по Кавказу</b>
+                  <span id="route-info">Авторские маршруты в горах</span>
+                </div>
+                <button type="button" id="route">Выбрать тур →</button>
+              </div>
             </div>
-            <div class="hero__fact">
-              <span class="hero__fact-val">100% код</span>
-              <span class="hero__fact-label">Передача прав</span>
+            <div class="sample chat">
+              <div class="sample-title"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.4c-.5-.4-1.1-.3-2 .1L2.6 10.2c-1.9.8-1.8 1.7-.3 2.2l4.4 1.4 10.5-6.6c.5-.3.9-.1.5.3l-8.5 7.7 8.3 6c1 .6 1.6.1 1.9-1.1L22.2 5c.1-.7 0-1.3-.4-1.6Z"/></svg></span>Telegram-бот</div>
+              <div class="message" aria-live="polite">На какое время записать?<small>12:04</small></div>
+              <div class="slots">
+                <button type="button">14:00</button>
+                <button type="button">16:30</button>
+                <button type="button">18:00</button>
+              </div>
             </div>
-            <div class="hero__fact">
-              <span class="hero__fact-val">30 дней</span>
-              <span class="hero__fact-label">Сопровождение</span>
+            <div class="sample utility">
+              <div class="sample-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>Парсер для Windows</div>
+              <div class="export"><span id="export-label">Сбор данных</span><strong>72%</strong></div>
+              <progress max="100" value="72" aria-labelledby="export-label"></progress>
+              <button type="button" id="export-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span>Экспорт в CSV</span></button>
             </div>
           </div>
         </div>
@@ -191,110 +206,81 @@
       <!-- 2. Approach & Services -->
       <section id="services" class="band-mist">
         <div class="container">
-          <div class="approach reveal">
-            <p class="approach__statement">Делаю сайты, ботов и программы под задачи бизнеса. Лично веду проект от обсуждения до запуска</p>
-            <dl class="specs-list">
-              <div class="specs-row">
-                <dt>Направления</dt>
-                <dd>Сайты и веб-сервисы, Telegram-боты, программы для Windows, доработка готовых проектов</dd>
-              </div>
-              <div class="specs-row">
-                <dt>Стек</dt>
-                <dd translate="no">HTML5 / CSS3 / Vanilla JS, Python 3.12, FastAPI, aiogram 3, SQLite / PostgreSQL, PyInstaller</dd>
-              </div>
-              <div class="specs-row">
-                <dt>Формат работы</dt>
-                <dd>Напрямую с разработчиком, фиксированная смета до старта, оплата 50% / 50%</dd>
-              </div>
-              <div class="specs-row">
-                <dt>Передача</dt>
-                <dd>Полные исходники, запуск на домене или VPS и 30 дней на исправление ошибок</dd>
-              </div>
-            </dl>
+          <div class="sec-head">
+            <h2 class="sec-title">Услуги и цены</h2>
+            <a class="link-action" href="#calculator">Калькулятор стоимости ↗</a>
           </div>
-
-          <div class="sec-head reveal">
-            <div>
-              <h2 class="sec-title">Направления разработки</h2>
-              <p class="sec-sub">Выберите направление: покажу форматы, состав работ, сроки и ориентир по цене</p>
-            </div>
-          </div>
-
           <div class="services-window tabular reveal">
             <article class="service-row" data-service="web" tabindex="0">
               <div>
-                <span class="service-row__cat">Веб-сервис</span>
+                <svg class="service-icon" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>
                 <h3 class="service-row__title">Сайты и веб-сервисы</h3>
-                <p class="service-row__desc">Лендинги, интернет-магазины, личные кабинеты и панели управления. Быстрая загрузка, формы с уведомлениями в Telegram и запуск на домене.</p>
-              </div>
-              <div class="service-row__metric">
-                <span class="service-row__num">10 дней</span>
-                <span class="service-row__metric-label">Запуск личного кабинета и аналитики</span>
+                <p class="service-row__desc">Лендинги, интернет-магазины и личные кабинеты. Подключу формы заявок, оплату и уведомления.</p>
               </div>
               <div class="service-row__price">
                 от 7 000 ₽
                 <span class="service-row__days">от 3 дн.</span>
               </div>
-              <button type="button" class="link-action link-action--sm open-service-modal" data-service="web">
+              <div class="service-actions">
+                <button type="button" class="link-action link-action--sm open-service-modal" data-service="web">
                 <span class="link-action__text">Подробнее</span> <span class="chev" aria-hidden="true">›</span>
               </button>
+                <button type="button" class="quick-calc">Рассчитать ↗</button>
+              </div>
             </article>
 
             <article class="service-row" data-service="bot" tabindex="0">
               <div>
-                <span class="service-row__cat">Telegram-бот</span>
+                <svg class="service-icon" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14q3 0 3 3v8q0 3-3 3H9l-5 3v-3q-2 0-2-3V8q0-3 3-3ZM8 11v2m8-2v2M12 5V2"/></svg>
                 <h3 class="service-row__title">Telegram-боты</h3>
-                <p class="service-row__desc">Боты-магазины, автовыдача цифровых товаров, запись клиентов, рассылки и синхронизация с таблицами или CRM.</p>
-              </div>
-              <div class="service-row__metric">
-                <span class="service-row__num">2 сек</span>
-                <span class="service-row__metric-label">Автовыдача товаров после оплаты</span>
+                <p class="service-row__desc">Запись клиентов, продажа товаров и рассылки. Свяжу бота с таблицами или CRM.</p>
               </div>
               <div class="service-row__price">
                 от 3 500 ₽
                 <span class="service-row__days">от 2 дн.</span>
               </div>
-              <button type="button" class="link-action link-action--sm open-service-modal" data-service="bot">
+              <div class="service-actions">
+                <button type="button" class="link-action link-action--sm open-service-modal" data-service="bot">
                 <span class="link-action__text">Подробнее</span> <span class="chev" aria-hidden="true">›</span>
               </button>
+                <button type="button" class="quick-calc">Рассчитать ↗</button>
+              </div>
             </article>
 
             <article class="service-row" data-service="desktop" tabindex="0">
               <div>
-                <span class="service-row__cat">Windows</span>
+                <svg class="service-icon" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h4"/></svg>
                 <h3 class="service-row__title">Программы для Windows</h3>
-                <p class="service-row__desc">Программы для сбора данных с сайтов, автоматизации рутины и выгрузки в Excel / CSV. Готовое приложение без настройки Python.</p>
-              </div>
-              <div class="service-row__metric">
-                <span class="service-row__num">15 000+</span>
-                <span class="service-row__metric-label">Позиций в Excel за один прогон</span>
+                <p class="service-row__desc">Сбор данных, автоматизация и выгрузка в Excel или CSV. Программа запускается без установки Python.</p>
               </div>
               <div class="service-row__price">
                 от 5 000 ₽
                 <span class="service-row__days">от 3 дн.</span>
               </div>
-              <button type="button" class="link-action link-action--sm open-service-modal" data-service="desktop">
+              <div class="service-actions">
+                <button type="button" class="link-action link-action--sm open-service-modal" data-service="desktop">
                 <span class="link-action__text">Подробнее</span> <span class="chev" aria-hidden="true">›</span>
               </button>
+                <button type="button" class="quick-calc">Рассчитать ↗</button>
+              </div>
             </article>
 
             <article class="service-row" data-service="custom" tabindex="0">
               <div>
-                <span class="service-row__cat">Доработка</span>
-                <h3 class="service-row__title">Доработка и ремонт проектов</h3>
-                <p class="service-row__desc">Разберусь в готовом сайте, боте или программе: исправлю ошибки, ускорю загрузку и запросы к БД, перенесу на новый сервер без простоя.</p>
-              </div>
-              <div class="service-row__metric">
-                <span class="service-row__num">3.5×</span>
-                <span class="service-row__metric-label">Ускорение загрузки готового сайта</span>
+                <svg class="service-icon" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+                <h3 class="service-row__title">Доработка проектов</h3>
+                <p class="service-row__desc">Исправлю ошибки, ускорю сайт, бота или программу, перенесу проект на новый сервер.</p>
               </div>
               <div class="service-row__price">
                 от 2 500 ₽
                 <span class="service-row__days">от 1 дн.</span>
               </div>
-              <button type="button" class="link-action link-action--sm open-service-modal" data-service="custom">
+              <div class="service-actions">
+                <button type="button" class="link-action link-action--sm open-service-modal" data-service="custom">
                 <span class="link-action__text">Подробнее</span> <span class="chev" aria-hidden="true">›</span>
               </button>
+                <button type="button" class="quick-calc">Рассчитать ↗</button>
+              </div>
             </article>
           </div>
         </div>
@@ -306,7 +292,7 @@
           <div class="sec-head reveal">
             <div>
               <h2 class="sec-title">Проекты и решения</h2>
-              <p class="sec-sub">Проекты, которые уже работают, и примеры решений, которые могу собрать под вас</p>
+              <p class="sec-sub">Откройте проект, чтобы посмотреть задачу, реализацию и стек</p>
             </div>
           </div>
 
@@ -348,16 +334,16 @@
                   <span class="stage-bar__title" translate="no">locus-dev.ru</span>
                   <span class="stage-bar__meta">Веб-сайт</span>
                 </div>
-                <img class="project-stage__img" src="preview-locus.png?v=20261205-1" width="1280" height="660" loading="lazy" decoding="async" alt="" />
+                <img class="project-stage__img" src="preview-locus.png?v=20261212-5" width="1280" height="660" loading="lazy" decoding="async" alt="" />
               </div>
 
               <div class="project-card__body">
                 <span class="status-live">Реальный проект</span>
                 <h3 class="project-card__title">Сайт Locus Dev</h3>
-                <p class="project-card__desc">Этот сайт: быстрая загрузка без тяжёлых конструкторов, адаптив под смартфоны и 3-шаговый калькулятор стоимости.</p>
+                <p class="project-card__desc">Чтобы оценить бюджет до переписки, посетитель выбирает функции в калькуляторе. За три шага получает смету, сроки и готовую заявку для Telegram.</p>
                 <p class="stack-line" translate="no">HTML5 · CSS3 · Vanilla JS · Адаптив</p>
                 <div class="project-card__foot">
-                  <span class="project-card__domain" translate="no">locus-dev.ru</span>
+                  <a class="project-card__domain" href="#top" translate="no">locus-dev.ru</a>
                   <button type="button" class="link-action link-action--sm open-project-modal" data-project="locus-site">
                     <span class="link-action__text">Разбор проекта</span> <span class="chev" aria-hidden="true">›</span>
                   </button>
@@ -418,7 +404,7 @@
           <div class="sec-head reveal">
             <div>
               <h2 class="sec-title">Калькулятор стоимости</h2>
-              <p class="sec-sub">Три шага: сразу покажу ориентир по цене, срокам и соберу готовый текст заявки</p>
+              <p class="sec-sub">Выберите формат и функции проекта. Смета и сроки обновятся сразу.</p>
             </div>
           </div>
 
@@ -545,8 +531,12 @@
       <section id="process" class="band-white">
         <div class="container split-layout">
           <div class="process-sticky reveal">
-            <h2 class="sec-title">От идеи до запуска за четыре шага</h2>
-            <p class="sec-sub">Понятный порядок работы: фиксируем задачу и цену до начала, проверяете результат до финальной оплаты</p>
+            <h2 class="sec-title">Как работаю</h2>
+            <p class="sec-sub">Фиксируем задачу и цену до начала работы. Вы проверяете результат до финальной оплаты.</p>
+            <details class="stack-details">
+              <summary>Технологии</summary>
+              <p>HTML5, CSS3, Vanilla JS, Python 3.12, FastAPI, aiogram 3, SQLite, PostgreSQL, PyInstaller</p>
+            </details>
             <div class="process-counter tabular">
               <span class="process-counter__num" id="process-active-num" aria-live="polite">01</span>
               <div class="process-progress" id="process-progress" data-active-step="1" aria-hidden="true">
@@ -842,7 +832,7 @@
       <div class="modal-head">
         <div>
           <div class="tg-status">
-            <span class="tg-status__dot" aria-hidden="true"></span>
+
             <span translate="no">На связи в Telegram · @loxmoghot</span>
           </div>
           <h3 class="modal-title" id="tg-modal-title">Связаться в Telegram</h3>
@@ -870,6 +860,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="app.js?v=20261212-4"></script>
+  <script defer src="app.js?v=20261212-5"></script>
 </body>
 </html>
