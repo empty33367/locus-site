@@ -207,7 +207,7 @@ a {
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: clamp(1280px, 80vw, 1560px);
   margin-inline: auto;
   padding-inline: 32px;
 }
@@ -1374,19 +1374,21 @@ section[id] {
 }
 
 /* Section 7: Final CTA + Footer */
-#cta {
-  background: var(--white);
+#cta > .container {
+  padding-bottom: 48px;
 }
 
 .cta-box {
   text-align: center;
-  max-width: 680px;
+  background: var(--band);
+  border-radius: var(--r-window);
   margin: 0 auto;
   padding: 64px 0;
 }
 
 .cta-box__title {
-  margin: 0 0 14px;
+  max-width: 680px;
+  margin: 0 auto 14px;
   font-size: clamp(30px, 3.4vw, 44px);
   font-weight: 600;
   line-height: 1.08;
@@ -1411,7 +1413,7 @@ section[id] {
 }
 
 .footer {
-  background: var(--band);
+  background: var(--page);
   border-top: 1px solid var(--line);
   padding: 28px 0 32px;
   font-size: 13px;
@@ -2040,7 +2042,7 @@ section[id] {
   .faq-sheet { padding: 2px 16px; border-radius: 20px; }
   .faq-trigger { padding: 15px 0; font-size: 14.5px; }
 
-  .cta-box { padding: 52px 0; }
+  .cta-box { padding: 36px 16px; }
   .cta-box__title { font-size: 25px; line-height: 1.14; }
   .cta-box__sub { font-size: 14px; margin-bottom: 20px; }
 
@@ -2201,10 +2203,29 @@ section[id] {
   .seats { gap:6px; font-size:12px; }
   .seats span:first-child { gap:2px; }
 }
-#support-plans { margin-top: 32px; }
+@media (min-width: 961px) {
+  #support-plans {
+    padding: 4px 28px;
+    background: var(--white);
+    border-radius: var(--r-window);
+  }
+  #support-plans article {
+    grid-template-columns: 1fr auto;
+    gap: 8px 20px;
+    border: 0;
+  }
+  #support-plans article + article { border-top: 1px solid var(--line); }
+  #support-plans article > div { grid-row: span 2; }
+  #support-plans strong { text-align: right; align-self: end; }
+  #support-plans a { align-self: start; }
+}
+@media (max-width: 960px) {
+  #support .split-layout, #faq .split-layout { gap: 24px; }
+  #support-plans article { background: var(--white); }
+}
 #support-plans article { cursor: auto; }
 #plan-details, #calc-included { margin: 12px 0 16px; }
-#support, #faq { padding-block: 56px; }
+#support, #faq { padding-block: 40px; }
 @media(max-width: 760px) {
   #support, #faq { padding-block: 36px; }
 }
@@ -2372,8 +2393,6 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 4px
 .summary__price { color: var(--link); }
 .project-card__body { flex: 1; display: flex; flex-direction: column; }
 .project-card__foot { margin-top: auto; }
-.faq-sheet { padding: 0; }
-#cta { background: var(--mist); }
 .modal-dialog, .tg-preview { overscroll-behavior: contain; }
 @media (hover: hover) and (pointer: fine) {
   .header .pill-cta:hover, .service-actions .quick-calc:hover { background: var(--accent); color: white; }
