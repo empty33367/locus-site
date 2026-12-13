@@ -27,7 +27,8 @@
 }
 
 :root {
-  --selection: #d9c6da;
+  --selection: #eeeaf2;
+  --selected-line: #93839b;
   --page: #e4e1e9;
   --band: #d3cfdb;
   --white: #fcfbff;
@@ -935,9 +936,8 @@ section[id] {
 }
 
 .choice-tile.is-selected {
-  border-color: var(--accent);
+  border-color: var(--selected-line);
   background: var(--selection);
-  box-shadow: inset 0 0 0 0.5px var(--accent);
 }
 
 .choice-tile__top {
@@ -1006,9 +1006,8 @@ section[id] {
 }
 
 .subtype-btn.is-selected {
-  border-color: var(--accent);
+  border-color: var(--selected-line);
   background: var(--selection);
-  box-shadow: inset 0 0 0 0.5px var(--accent);
 }
 
 .subtype-btn__name {
@@ -1042,7 +1041,7 @@ section[id] {
 }
 
 .opt-card.is-checked {
-  border-color: var(--accent);
+  border-color: var(--selected-line);
   background: var(--selection);
 }
 
@@ -1656,9 +1655,8 @@ section[id] {
 }
 
 .modal-tier.is-selected {
-  border-color: var(--accent);
+  border-color: var(--selected-line);
   background: var(--selection);
-  box-shadow: inset 0 0 0 0.5px var(--accent);
 }
 
 .modal-tier__name {
@@ -1862,7 +1860,7 @@ section[id] {
   .subtype-btn:not(.is-selected):hover,
   .opt-card:not(.is-checked):hover,
   .modal-tier:not(.is-selected):hover {
-    border-color: var(--muted);
+    border-color: #ada3b6;
   }
   .modal-close:hover {
     background: var(--control-bg);
@@ -2258,8 +2256,7 @@ section[id] {
 .plan-choice input:checked { border: 5px solid var(--accent); }
 .plan-choice:has(:checked) {
   background: var(--selection);
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 .5px var(--accent);
+  border-color: var(--selected-line);
 }
 .plan-choice:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 640px) {
@@ -2389,6 +2386,7 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 4px
 .service-row:last-child .service-icon { float: left; }
 .service-row:last-child :is(h3,p) { margin-left: 48px; }
 .service-row:last-child .service-row__price { margin: 0; }
+#calculator { background: #dcd8e2; }
 .calc-summary { background: var(--frost); }
 .summary__price { color: var(--link); }
 .project-card__body { flex: 1; display: flex; flex-direction: column; }
